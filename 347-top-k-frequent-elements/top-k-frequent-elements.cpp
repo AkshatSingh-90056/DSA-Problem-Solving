@@ -8,18 +8,17 @@ public:
             mp[it]++;
         }
 
-        vector<int> tempArr;
+        vector<int> temporaryArray;
 
-        for (auto it : mp) {
-            tempArr.push_back(it.first);
+        for (auto& it : mp) {
+            temporaryArray.push_back(it.first);
         }
 
-        sort(tempArr.begin(), tempArr.end(), [&](int a, int b) {
-            return mp[a] > mp[b];
-        });
+        sort(temporaryArray.begin(), temporaryArray.end(),
+             [&](int a, int b) { return mp[a] > mp[b];} );
 
-            vector<int>
-                result(tempArr.begin(), tempArr.begin() + k);
+        vector<int> result(temporaryArray.begin(), temporaryArray.begin() + k);
+
         return result;
     }
 };
